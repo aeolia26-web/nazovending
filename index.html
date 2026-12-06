@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>謎の自販機｜何が出るかな？</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 15px 45px;
+  min-height: 100vh;
+  font-family: "Hiragino Kaku Gothic ProN",
+    "Meiryo", sans-serif;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(145deg, #25234d, #514078, #25234d);
+}
+
+h1 {
+  font-size: clamp(25px, 6vw, 36px);
+  margin: 8px 0;
+  color: #ffe8a8;
+  text-shadow: 0 3px 10px #0008;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #eee0ff;
+  margin-bottom: 22px;
+}
+
+.machine {
+  max-width: 390px;
+  margin: auto;
+  padding: 20px;
+  border: 5px solid #e6b8ff;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #ff8fba, #bd78db);
+  box-shadow: 0 12px 30px #0006,
+              inset 0 0 15px #fff8;
+}
+
+.machine-title {
+  color: #fff;
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 5px #773b8d;
+}
+
+.display {
+  background: #24263e;
+  border: 5px solid #f5d8ff;
+  border-radius: 18px;
+  padding: 15px 10px;
+  min-height: 165px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 0 0 20px #0009;
+}
+
+.product {
+  font-size: 65px;
+  line-height: 1.4;
+  animation: appear 0.6s ease;
+}
+
+.product-name {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffe9a7;
+  margin-top: 5px;
+}
+
+.message {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #fff;
+  margin-top: 9px;
+}
+
+.rarity {
+  font-size: 12px;
+  margin-top: 8px;
+  color: #ffc8f3;
+  font-weight: bold;
+}
+
+@keyframes appear {
+  0% {
+    transform: scale(0.2) rotate(-15deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.15) rotate(5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+.slot {
+  width: 75%;
+  height: 16px;
+  margin: 20px auto 15px;
+  background: #51335f;
+  border-radius: 20px;
+  box-shadow: inset 0 4px 7px #0009;
+}
+
+.machine.shake {
+  animation: shake 0.12s infinite;
+}
+
+@keyframes shake {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3px, 2px); }
+  50% { transform: translate(3px, -2px); }
+  75% { transform: translate(-2px, -2px); }
+  100% { transform: translate(2px, 2px); }
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.buy-button {
+  width: 90%;
+  padding: 17px 10px;
+  border-radius: 40px;
+  color: #693b76;
+  background: linear-gradient(#fff6a8, #ffcf6a);
+  box-shadow: 0 5px 0 #b87935, 0 8px 15px #0005;
+  transition: 0.15s;
+}
+
+.buy-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #b87935;
+}
+
+.buy-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.hint {
+  color: #fff0d5;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+.counter {
+  margin: 20px auto;
+  color: #fff;
+  font-size: 14px;
+}
+
+.collection {
+  max-width: 390px;
+  margin: 25px auto;
+  padding: 17px;
+  border-radius: 18px;
+  background: #ffffff17;
+  border: 1px solid #ffffff40;
+}
+
+.collection h2 {
+  font-size: 18px;
+  color: #ffe8a8;
+  margin-top: 0;
+}
+
+.collection-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+
+.collection-item {
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  background: #ffffff22;
+}
+
+footer {
+  color: #d9c8e9;
+  font-size: 11px;
+  margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎰 謎の自販機</h1>
+<div class="subtitle">
+  何が出るかは神のみぞ知る……🤣
+</div>
+
+<div class="machine" id="machine">
+
+  <div class="machine-title">
+    ★ MYSTERY VENDING MACHINE ★
+  </div>
+
+  <div class="display" id="display">
+    <div class="product">❓</div>
+    <div class="product-name">？？？</div>
+    <div class="message">
+      ボタンを押してみてね！
+    </div>
+  </div>
+
+  <div class="slot"></div>
+
+  <button class="buy-button" id="buyButton"
+    onclick="drawItem()">
+    🟡 ガタン！ゴトン！
+  </button>
+
+  <div class="hint">
+    ※何が出ても返品・交換はできません
+  </div>
+
+</div>
+
+<div class="counter">
+  🎁 今日の購入回数：
+  <span id="count">0</span> 回
+</div>
+
+<div class="collection">
+  <h2>📦 今日の戦利品</h2>
+  <div class="collection-list" id="collection">
+    <span class="collection-item">
+      まだ何も出ていません
+    </span>
+  </div>
+</div>
+
+<footer>
+  謎の自販機研究所 © 2026
+  <br>
+  Produced by AIスタッフ一同 🤖
+</footer>
+
+<script>
+
+// 商品リスト
+// rarity: normal / unusual / rare
+
+const products = [
+
+  // 通常商品 70%
+  {
+    name: "招き猫",
+    emoji: "🐱",
+    rarity: "normal",
+    message: "小さな幸運が舞い込む予感！"
+  },
+  {
+    name: "アヒル隊長",
+    emoji: "🐤",
+    rarity: "normal",
+    message: "悩み事は水に流しましょう。"
+  },
+  {
+    name: "金のスプーン",
+    emoji: "🥄",
+    rarity: "normal",
+    message: "今日はちょっと贅沢に！"
+  },
+  {
+    name: "ハンカチ",
+    emoji: "🧣",
+    rarity: "normal",
+    message: "涙を拭いて、明日も元気に！"
+  },
+  {
+    name: "小さな植木鉢",
+    emoji: "🪴",
+    rarity: "normal",
+    message: "ゆっくり成長する日です。"
+  },
+  {
+    name: "水晶玉",
+    emoji: "🔮",
+    rarity: "normal",
+    message: "未来はあなた次第！"
+  },
+  {
+    name: "金色のコイン",
+    emoji: "🪙",
+    rarity: "normal",
+    message: "小さなチャンスを見逃さないで。"
+  },
+  {
+    name: "宝石",
+    emoji: "💎",
+    rarity: "normal",
+    message: "あなたの魅力が輝く日！"
+  },
+  {
+    name: "赤いリンゴ",
+    emoji: "🍎",
+    rarity: "normal",
+    message: "健康第一！今日は早めに休もう。"
+  },
+  {
+    name: "魔法の鍵",
+    emoji: "🗝️",
+    rarity: "normal",
+    message: "新しい扉が開くかもしれません。"
+  },
+
+  // 変わり種 25%
+  {
+    name: "お釜",
+    emoji: "🍚",
+    rarity: "unusual",
+    message: "炊きたてご飯の幸せが訪れます！"
+  },
+  {
+    name: "謎のネジ",
+    emoji: "🔩",
+    rarity: "unusual",
+    message: "人生のどこかが緩んでいるようです。"
+  },
+  {
+    name: "空気の缶詰",
+    emoji: "🥫",
+    rarity: "unusual",
+    message: "中身は空気です。深呼吸しましょう。"
+  },
+  {
+    name: "片方だけの靴下",
+    emoji: "🧦",
+    rarity: "unusual",
+    message: "失くしたものが見つかる予感？"
+  },
+  {
+    name: "三角コーン",
+    emoji: "🚧",
+    rarity: "unusual",
+    message: "本日は寄り道禁止……かもしれない。"
+  },
+  {
+    name: "昭和の黒電話",
+    emoji: "☎️",
+    rarity: "unusual",
+    message: "懐かしい誰かから連絡があるかも？"
+  },
+  {
+    name: "恐竜の卵",
+    emoji: "🥚",
+    rarity: "unusual",
+    message: "新しい出会いが生まれる予感！"
+  },
+
+  // 超レア 5%
+  {
+    name: "UFO",
+    emoji: "🛸",
+    rarity: "rare",
+    message: "宇宙人から地球観光のお誘いです！"
+  },
+  {
+    name: "宇宙人の名刺",
+    emoji: "👽",
+    rarity: "rare",
+    message: "地球支店担当者より。次回訪問予定！"
+  },
+  {
+    name: "伝説の黄金カレー",
+    emoji: "🍛",
+    rarity: "rare",
+    message: "幻の逸品！食べると幸せになれるらしい。"
+  }
+
+];
+
+let count = 0;
+let busy = false;
+let collection = [];
+
+// 抽選
+function selectProduct() {
+
+  const random = Math.random() * 100;
+
+  let rarity;
+
+  if (random < 5) {
+    rarity = "rare";
+  } else if (random < 30) {
+    rarity = "unusual";
+  } else {
+    rarity = "normal";
+  }
+
+  const pool = products.filter(
+    item => item.rarity === rarity
+  );
+
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+// 効果音
+function playSound() {
+
+  try {
+    const AudioContext =
+      window.AudioContext ||
+      window.webkitAudioContext;
+
+    if (!AudioContext) return;
+
+    const ctx = new AudioContext();
+
+    function beep(freq, start, duration, volume) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = "square";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(volume, ctx.currentTime + start);
+      gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        ctx.currentTime + start + duration
+      );
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(ctx.currentTime + start);
+      osc.stop(ctx.currentTime + start + duration);
+    }
+
+    beep(180, 0, 0.12, 0.08);
+    beep(120, 0.15, 0.15, 0.08);
+    beep(250, 0.32, 0.12, 0.08);
+
+  } catch (e) {
+    // 音が出なくてもゲームは動きます
+  }
+}
+
+// 自販機を動かす
+function drawItem() {
+
+  if (busy) return;
+
+  busy = true;
+
+  const machine = document.getElementById("machine");
+  const display = document.getElementById("display");
+  const button = document.getElementById("buyButton");
+
+  button.disabled = true;
+  button.textContent = "⏳ 商品を準備中……";
+
+  machine.classList.add("shake");
+
+  display.innerHTML = `
+    <div class="product">🎰</div>
+    <div class="product-name">ガタガタ……</div>
+    <div class="message">何かが出てくるぞ！？</div>
+  `;
+
+  playSound();
+
+  setTimeout(() => {
+
+    machine.classList.remove("shake");
+
+    const item = selectProduct();
+
+    count++;
+
+    document.getElementById("count").textContent = count;
+
+    let rarityText = "";
+    let rarityColor = "";
+
+    if (item.rarity === "rare") {
+      rarityText = "🌟 超レア！！";
+      rarityColor = "#ffe46b";
+    } else if (item.rarity === "unusual") {
+      rarityText = "🤣 変わり種商品";
+      rarityColor = "#ffb7ed";
+    } else {
+      rarityText = "🍀 通常商品";
+      rarityColor = "#b9f5ce";
+    }
+
+    display.innerHTML = `
+      <div class="product">${item.emoji}</div>
+      <div class="product-name">${item.name}</div>
+      <div class="message">${item.message}</div>
+      <div class="rarity" style="color:${rarityColor}">
+        ${rarityText}
+      </div>
+    `;
+
+    // 超レア商品には特別メッセージ
+    if (item.rarity === "rare") {
+      display.style.background =
+        "linear-gradient(135deg,#59416e,#a36cba)";
+    } else {
+      display.style.background = "#24263e";
+    }
+
+    // 戦利品を記録
+    collection.push(item);
+
+    const list = document.getElementById("collection");
+
+    list.innerHTML = collection
+      .slice(-10)
+      .map(p =>
+        `<span class="collection-item">${p.emoji} ${p.name}</span>`
+      )
+      .join("");
+
+    button.disabled = false;
+    button.textContent = "🟡 もう一度まわす！";
+
+    busy = false;
+
+  }, 1300);
+
+}
+
+</script>
+
+</body>
+</html>

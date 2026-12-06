@@ -423,17 +423,63 @@ function selectProduct() {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
-// 効果音(mp3)
+// 効果音
 const vendingSound = new Audio("vending.mp3");
 vendingSound.preload = "auto";
 
+let audioCtx;
+function getCtx() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!audioCtx) audioCtx = new AC();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+
+function tone(freq, start, dur, vol, type) {
+  const ctx = getCtx();
+  if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type || "sine";
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(vol, ctx.currentTime + start);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + start + dur);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(ctx.currentTime + start);
+  osc.stop(ctx.currentTime + start + dur);
+}
+
+// ボタンを押した時:チャリン → ガラガラ
 function playSound() {
   try {
-    vendingSound.currentTime = 0;
-    vendingSound.play().catch(() => {});
-  } catch (e) {
-    // 音が出なくてもゲームは動きます
-  }
+    tone(1319, 0, 0.08, 0.12, "square");
+    tone(1760, 0.07, 0.35, 0.12, "square");
+    setTimeout(() => {
+      vendingSound.currentTime = 0;
+      vendingSound.play().catch(() => {});
+    }, 450);
+  } catch (e) {}
+}
+
+// 商品が出た時:レア度別の音
+function playResult(rarity) {
+  try {
+    if (rarity === "rare") {
+      [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => {
+        tone(f, i * 0.09, 0.4, 0.12, "triangle");
+      });
+      tone(2093, 0.6, 0.6, 0.08, "sine");
+    } else if (rarity === "unusual") {
+      tone(400, 0, 0.1, 0.12, "triangle");
+      tone(300, 0.1, 0.1, 0.12, "triangle");
+      tone(520, 0.2, 0.25, 0.12, "triangle");
+    } else {
+      tone(784, 0, 0.15, 0.12, "sine");
+      tone(1047,  0.14, 0.35, 0.12, "sine");
+    }
+  } catch (e) {}
 }
   
 // 自販機を動かす

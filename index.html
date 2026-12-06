@@ -575,7 +575,7 @@ function drawItem() {
 
     document.getElementById("count").textContent = count;
 
-    let rarityText = "";
+       let rarityText = "";
     let rarityColor = "";
 
     if (item.rarity === "rare") {
@@ -584,22 +584,7 @@ function drawItem() {
     } else if (item.rarity === "unusual") {
       rarityText = "🤣 変わり種商品";
       rarityColor = "#ffb7ed";
-
-       
-
-      
     } else {
-
-          if (item.rarity === "rare") {
-      display.style.background =
-        "linear-gradient(135deg,#59416e,#a36cba)";
-    } else {
-      display.style.background = "#24263e";
-    }
-
-    sparkle(item.rarity);
-
-      
       rarityText = "🍀 通常商品";
       rarityColor = "#b9f5ce";
     }
@@ -613,13 +598,16 @@ function drawItem() {
       </div>
     `;
 
-    // 超レア商品には特別メッセージ
+    // 超レア商品には特別な背景
     if (item.rarity === "rare") {
       display.style.background =
         "linear-gradient(135deg,#59416e,#a36cba)";
     } else {
       display.style.background = "#24263e";
     }
+
+    // キラキラ(画面を作り直したあとに呼ぶ)
+    sparkle(item.rarity);
 
     // 戦利品を記録
     collection.push(item);

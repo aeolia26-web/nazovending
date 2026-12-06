@@ -209,6 +209,21 @@ footer {
   font-size: 11px;
   margin-top: 35px;
 }
+
+  .sparkle {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  animation: twinkle 1.1s ease-out forwards;
+}
+
+@keyframes twinkle {
+  0%   { transform: scale(0) rotate(0deg); opacity: 0; }
+  30%  { transform: scale(1.2) rotate(90deg); opacity: 1; }
+  100% { transform: scale(0.4) rotate(220deg) translateY(-30px); opacity: 0; }
+}
+
+  
 </style>
 </head>
 

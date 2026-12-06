@@ -463,22 +463,41 @@ function playSound() {
   } catch (e) {}
 }
 
-// 商品が出た時:レア度別の音
+// びっくり音「ポンッ！」
+function pop() {
+  const ctx = getCtx();
+  if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const t = ctx.currentTime;
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(250, t);
+  osc.frequency.exponentialRampToValueAtTime(900, t + 0.08);
+  gain.gain.setValueAtTime(0.4, t);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + 0.2);
+}
+
+// 商品が出た時:ポンッ！ → レア度別の音
 function playResult(rarity) {
   try {
+    pop();
     if (rarity === "rare") {
       [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => {
-        tone(f, i * 0.09, 0.4, 0.12, "triangle");
+        tone(f, 0.12 + i * 0.09, 0.45, 0.25, "triangle");
       });
-      tone(2093, 0.6, 0.6, 0.08, "sine");
+      tone(2093, 0.75, 0.7, 0.18, "sine");
     } else if (rarity === "unusual") {
-      tone(400, 0, 0.1, 0.12, "triangle");
-      tone(300, 0.1, 0.1, 0.12, "triangle");
-      tone(520, 0.2, 0.25, 0.12, "triangle");
+      tone(400, 0.12, 0.1, 0.25, "triangle");
+      tone(300, 0.22, 0.1, 0.25, "triangle");
+      tone(520, 0.32, 0.3, 0.25, "triangle");
     } else {
-      tone(784, 0, 0.15, 0.12, "sine");
-      tone(1047,  0.14, 0.35, 0.12, "sine");
-    }
+      tone(784, 0.12, 0.15, 0.28, "sine");
+      tone(1047, 0.26, 0.4, 0.28, "sine");
+   }
   } catch (e) {}
 }
   

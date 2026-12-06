@@ -499,10 +499,7 @@ function pop() {
   osc.stop(t + 0.2);
 }
 
-// 商品が出た時:ポンッ！ → レア度別の音
-function playResult(rarity) {
-
-  // キラキラ演出
+// キラキラ演出
 function sparkle(rarity) {
   const display = document.getElementById("display");
   const isRare = rarity === "rare";
@@ -521,7 +518,9 @@ function sparkle(rarity) {
     setTimeout(() => s.remove(), 1800);
   }
 }
-  
+
+// 商品が出た時:ポンッ！ → レア度別の音
+function playResult(rarity) {
   try {
     pop();
     if (rarity === "rare") {
@@ -536,9 +535,10 @@ function sparkle(rarity) {
     } else {
       tone(784, 0.12, 0.15, 0.28, "sine");
       tone(1047, 0.26, 0.4, 0.28, "sine");
-   }
+    }
   } catch (e) {}
 }
+  
   
 // 自販機を動かす
 function drawItem() {
@@ -586,10 +586,21 @@ function drawItem() {
       rarityText = "🤣 変わり種商品";
       rarityColor = "#ffb7ed";
 
-          sparkle(item.rarity);
+       
 
       
     } else {
+
+          if (item.rarity === "rare") {
+      display.style.background =
+        "linear-gradient(135deg,#59416e,#a36cba)";
+    } else {
+      display.style.background = "#24263e";
+    }
+
+    sparkle(item.rarity);
+
+      
       rarityText = "🍀 通常商品";
       rarityColor = "#b9f5ce";
     }

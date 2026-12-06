@@ -512,6 +512,8 @@ function drawItem() {
 
     const item = selectProduct();
 
+    playResult(item.rarity);
+    
     count++;
 
     document.getElementById("count").textContent = count;

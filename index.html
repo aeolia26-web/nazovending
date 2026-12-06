@@ -585,6 +585,10 @@ function drawItem() {
     } else if (item.rarity === "unusual") {
       rarityText = "🤣 変わり種商品";
       rarityColor = "#ffb7ed";
+
+          sparkle(item.rarity);
+
+      
     } else {
       rarityText = "🍀 通常商品";
       rarityColor = "#b9f5ce";

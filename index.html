@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -6,29 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>謎の自販機｜何が出るかな？</title>
 
-  <meta property="og:type" content="website">
+<meta property="og:type" content="website">
 <meta property="og:title" content="謎の自販機｜何が出るかな？">
 <meta property="og:description" content="ボタンを押すと、謎の商品が出てくる自販機。超レアは出るかな？">
 <meta property="og:url" content="https://aeolia26-web.github.io/nazovending/">
 <meta property="og:image" content="https://aeolia26-web.github.io/nazovending/image.jpeg">
 <meta name="twitter:card" content="summary_large_image">
 
-  
 <style>
 * {
   box-sizing: border-box;
 }
 
 body {
-
- 
-
-  
   margin: 0;
   padding: 25px 15px 45px;
   min-height: 100vh;
-  font-family: "Hiragino Kaku Gothic ProN",
-    "Meiryo", sans-serif;
+  font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
   text-align: center;
   color: #fff;
   background: linear-gradient(145deg, #25234d, #514078, #25234d);
@@ -58,13 +51,9 @@ h1 {
               inset 0 0 15px #fff8;
 }
 
-
-
-
 .display {
-    position: relative;
+  position: relative;
   overflow: hidden;
-  
   background: #24263e;
   border: 5px solid #f5d8ff;
   border-radius: 18px;
@@ -102,7 +91,6 @@ h1 {
   margin-top: 14px;
   padding: 0 4px;
   text-shadow: 0 2px 4px #000a;
-
 }
 
 .rarity {
@@ -111,7 +99,6 @@ h1 {
   color: #ffc8f3;
   font-weight: bold;
 }
-
 
 @keyframes appear {
   0% {
@@ -222,7 +209,7 @@ footer {
   margin-top: 35px;
 }
 
-  .sparkle {
+.sparkle {
   position: absolute;
   pointer-events: none;
   opacity: 0;
@@ -234,17 +221,13 @@ footer {
   30%  { transform: scale(1.2) rotate(90deg); opacity: 1; }
   100% { transform: scale(0.4) rotate(220deg) translateY(-30px); opacity: 0; }
 }
-
-  
 </style>
 </head>
 
 <body>
 
+<h1>🎰 謎の自販機</h1>
 
- <h1>🎰 謎の自販機</h1>
-
- 
 <div class="machine" id="machine">
 
   <div class="display" id="display">
@@ -255,11 +238,9 @@ footer {
     </div>
   </div>
 
-
   <div class="slot"></div>
 
-  <button class="buy-button" id="buyButton"
-    onclick="drawItem()">
+  <button class="buy-button" id="buyButton" onclick="drawItem()">
     🟡 ガタン！ゴトン！
   </button>
 
@@ -290,16 +271,11 @@ footer {
 </footer>
 
 <script>
-
-// 商品リスト
+// 商品リスト（※「商品名 + 半角スペース + 絵文字」のルールを必ず守ってください）
 // rarity: normal / unusual / rare
 
-  const products = [
-    
-  // 通常商品 70%
- 
-
-  // 🟢 通常商品
+const products = [
+  // 🟢 通常商品（70%）
   { name: "招き猫 🐱", rarity: "normal", message: "福を呼ぶかもしれない。" },
   { name: "アヒル隊長 🦆", rarity: "normal", message: "お風呂のお供にどうぞ。" },
   { name: "金のスプーン 🥄", rarity: "normal", message: "何をすくってもプリン味。" },
@@ -316,8 +292,12 @@ footer {
   { name: "謎の青い石 🪨", rarity: "normal", message: "持つと少し涼しい。" },
   { name: "片方だけの長靴 👢", rarity: "normal", message: "もう片方は異世界にある。" },
   { name: "宇宙飛行士の人形 👨‍🚀", rarity: "normal", message: "地球のことを知らない。" },
+  { name: "幻のプリン 🍮", rarity: "normal", message: "賞味期限は永遠。" },
+  { name: "空飛ぶ風船 🎈", rarity: "normal", message: "持っていると少し浮かれます。" },
+  { name: "無限プチプチ 🫧", rarity: "normal", message: "潰しても翌朝には戻っている。" },
+  { name: "猫のひげ 🐈", rarity: "normal", message: "お財布に入れると金運アップ？" },
 
-  // 🟡 変わり商品
+  // 🟡 変わり商品（25%）
   { name: "お釜 🍚", rarity: "unusual", message: "ご飯は炊けるが説明書がない。" },
   { name: "謎のネジ 🔩", rarity: "unusual", message: "どこのネジかは誰も知らない。" },
   { name: "空気の缶詰 💨", rarity: "unusual", message: "開けても何も見えない。" },
@@ -332,8 +312,10 @@ footer {
   { name: "迷子専用コンパス 🧭", rarity: "unusual", message: "北ではなく帰宅方向を指す。" },
   { name: "光るホタル瓶 🪲", rarity: "unusual", message: "夜だけ点灯。" },
   { name: "王様の王冠 👑", rarity: "unusual", message: "かぶると気分だけ国王。" },
+  { name: "透明マント 👻", rarity: "unusual", message: "透明すぎてどこに置いたか忘れる。" },
+  { name: "しゃべる観葉植物 🌵", rarity: "unusual", message: "水やりを忘れると文句を言う。" },
 
-  // 🔴 超レア商品
+  // 🔴 超レア商品（5%）
   { name: "UFO 🛸", rarity: "rare", message: "操縦方法は宇宙人に聞いてください。" },
   { name: "宇宙人の名刺 👽", rarity: "rare", message: "連絡先は銀河系のどこか。" },
   { name: "伝説の黄金カレー 🍛", rarity: "rare", message: "一口食べると幸せになるらしい。" },
@@ -341,11 +323,9 @@ footer {
   { name: "未来のテレビ 📺", rarity: "rare", message: "昨日のニュースしか映らない。" },
   { name: "昭和の留守番電話 📼", rarity: "rare", message: "未来から伝言が届く。" },
   { name: "未確認隕石 ☄️", rarity: "rare", message: "たまに震える。" },
-  { name: "UFOの操縦券 🎫", rarity: "rare", message: "有効期限は不明。" }
-    { name: "🍮 幻のプリン", rarity: "normal", message: "賞味期限は永遠。" },
-{ name: "🎈 空飛ぶ風船", rarity: "normal", message: "持っていると少し浮かれます。" },
-
-
+  { name: "UFOの操縦券 🎫", rarity: "rare", message: "有効期限は不明。" },
+  { name: "銀河鉄道の切符 🚂", rarity: "rare", message: "片道切符なので覚悟が必要。" },
+  { name: "四次元ポケット 🔮", rarity: "rare", message: "中身はほぼレシート。" }
 ];
 
 let count = 0;
@@ -354,9 +334,7 @@ let collection = [];
 
 // 抽選
 function selectProduct() {
-
   const random = Math.random() * 100;
-
   let rarity;
 
   if (random < 5) {
@@ -367,10 +345,7 @@ function selectProduct() {
     rarity = "normal";
   }
 
-  const pool = products.filter(
-    item => item.rarity === rarity
-  );
-
+  const pool = products.filter(item => item.rarity === rarity);
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
@@ -471,13 +446,10 @@ function playResult(rarity) {
     }
   } catch (e) {}
 }
-  
-  
+
 // 自販機を動かす
 function drawItem() {
-
   if (busy) return;
-
   busy = true;
 
   const machine = document.getElementById("machine");
@@ -498,18 +470,15 @@ function drawItem() {
   playSound();
 
   setTimeout(() => {
-
     machine.classList.remove("shake");
 
     const item = selectProduct();
-
     playResult(item.rarity);
     
     count++;
-
     document.getElementById("count").textContent = count;
 
-       let rarityText = "";
+    let rarityText = "";
     let rarityColor = "";
 
     if (item.rarity === "rare") {
@@ -524,51 +493,47 @@ function drawItem() {
     }
 
     const nameParts = item.name.split(" ");
-const itemEmoji = nameParts.pop();
-const itemName = nameParts.join(" ");
+    const itemEmoji = nameParts.pop();
+    const itemName = nameParts.join(" ");
 
-    
     display.innerHTML = `
-  <div class="product">${itemEmoji}</div>
-  <div class="product-name">${itemName}</div>
-  <div class="message">${item.message}</div>
-  <div class="rarity" style="color:${rarityColor}">
-    ${rarityText}
-  </div>
-
+      <div class="product">${itemEmoji}</div>
+      <div class="product-name">${itemName}</div>
+      <div class="message">${item.message}</div>
+      <div class="rarity" style="color:${rarityColor}">
+        ${rarityText}
+      </div>
     `;
 
     // 超レア商品には特別な背景
     if (item.rarity === "rare") {
-      display.style.background =
-        "linear-gradient(135deg,#59416e,#a36cba)";
+      display.style.background = "linear-gradient(135deg,#59416e,#a36cba)";
     } else {
       display.style.background = "#24263e";
     }
 
-    // キラキラ(画面を作り直したあとに呼ぶ)
+    // キラキラ
     sparkle(item.rarity);
 
     // 戦利品を記録
     collection.push(item);
 
     const list = document.getElementById("collection");
-
     list.innerHTML = collection
-  .slice(-10)
-  .map(p =>
-    `<span class="collection-item">${p.name}</span>`
-  )
-  .join("");
+      .slice(-10)
+      .map(p => `<span class="collection-item">${p.name}</span>`)
+      .join("");
 
     button.disabled = false;
     button.textContent = "🟡 もう一度まわす！";
 
     busy = false;
-
   }, 2350);
-
 }
+</script>
+
+</body>
+</html>
 
 </script>
 

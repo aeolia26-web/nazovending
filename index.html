@@ -297,130 +297,52 @@ footer {
 const products = [
 
   // 通常商品 70%
-  {
-    name: "招き猫",
-    emoji: "🐱",
-    rarity: "normal",
-    message: "小さな幸運が舞い込む予感！"
-  },
-  {
-    name: "アヒル隊長",
-    emoji: "🐤",
-    rarity: "normal",
-    message: "悩み事は水に流しましょう。"
-  },
-  {
-    name: "金のスプーン",
-    emoji: "🥄",
-    rarity: "normal",
-    message: "今日はちょっと贅沢に！"
-  },
-  {
-    name: "マフラー ",
-    emoji: "🧣",
-    rarity: "normal",
-    message: "涙を拭いて、明日も元気に！"
-  },
-  {
-    name: "小さな植木鉢",
-    emoji: "🪴",
-    rarity: "normal",
-    message: "ゆっくり成長する日です。"
-  },
-  {
-    name: "水晶玉",
-    emoji: "🔮",
-    rarity: "normal",
-    message: "未来はあなた次第！"
-  },
-  {
-    name: "金色のコイン",
-    emoji: "🪙",
-    rarity: "normal",
-    message: "小さなチャンスを見逃さないで。"
-  },
-  {
-    name: "宝石",
-    emoji: "💎",
-    rarity: "normal",
-    message: "あなたの魅力が輝く日！"
-  },
-  {
-    name: "赤いリンゴ",
-    emoji: "🍎",
-    rarity: "normal",
-    message: "健康第一！今日は早めに休もう。"
-  },
-  {
-    name: "魔法の鍵",
-    emoji: "🗝️",
-    rarity: "normal",
-    message: "新しい扉が開くかもしれません。"
-  },
+ const products = [
 
-  // 変わり種 25%
-  {
-    name: "お釜",
-    emoji: "🍚",
-    rarity: "unusual",
-    message: "炊きたてご飯の幸せが訪れます！"
-  },
-  {
-    name: "謎のネジ",
-    emoji: "🔩",
-    rarity: "unusual",
-    message: "人生のどこかが緩んでいるようです。"
-  },
-  {
-    name: "空気の缶詰",
-    emoji: "🥫",
-    rarity: "unusual",
-    message: "中身は空気です。深呼吸しましょう。"
-  },
-  {
-    name: "片方だけの靴下",
-    emoji: "🧦",
-    rarity: "unusual",
-    message: "失くしたものが見つかる予感？"
-  },
-  {
-    name: "三角コーン",
-    emoji: "🚧",
-    rarity: "unusual",
-    message: "本日は寄り道禁止……かもしれない。"
-  },
-  {
-    name: "昭和の黒電話",
-    emoji: "☎️",
-    rarity: "unusual",
-    message: "懐かしい誰かから連絡があるかも？"
-  },
-  {
-    name: "恐竜の卵",
-    emoji: "🥚",
-    rarity: "unusual",
-    message: "新しい出会いが生まれる予感！"
-  },
+  // 🟢 通常商品
+  { name: "招き猫 🐱", rarity: "normal", message: "福を呼ぶかもしれない。" },
+  { name: "アヒル隊長 🦆", rarity: "normal", message: "お風呂のお供にどうぞ。" },
+  { name: "金のスプーン 🥄", rarity: "normal", message: "何をすくってもプリン味。" },
+  { name: "ハンカチ 🧻", rarity: "normal", message: "なぜかいつも新品。" },
+  { name: "小さな植木鉢 🪴", rarity: "normal", message: "何が育つかはお楽しみ。" },
+  { name: "水晶玉 🔮", rarity: "normal", message: "明日の天気はたぶん晴れ。" },
+  { name: "金色のコイン 🪙", rarity: "normal", message: "使える場所は不明。" },
+  { name: "宝石 💎", rarity: "normal", message: "本物かどうかは秘密。" },
+  { name: "赤いリンゴ 🍎", rarity: "normal", message: "食べると元気になるかも。" },
+  { name: "魔法の鍵 🗝️", rarity: "normal", message: "開く扉はまだ見つかっていない。" },
+  { name: "小瓶入りの海 🌊", rarity: "normal", message: "振ると波の音がする。" },
+  { name: "開かない鍵 🔑", rarity: "normal", message: "何の鍵かは不明。" },
+  { name: "カエルの置物 🐸", rarity: "normal", message: "たまに向きが変わる。" },
+  { name: "謎の青い石 🪨", rarity: "normal", message: "持つと少し涼しい。" },
+  { name: "片方だけの長靴 👢", rarity: "normal", message: "もう片方は異世界にある。" },
+  { name: "宇宙飛行士の人形 👨‍🚀", rarity: "normal", message: "地球のことを知らない。" },
 
-  // 超レア 5%
-  {
-    name: "UFO",
-    emoji: "🛸",
-    rarity: "rare",
-    message: "宇宙人から地球観光のお誘いです！"
-  },
-  {
-    name: "宇宙人の名刺",
-    emoji: "👽",
-    rarity: "rare",
-    message: "地球支店担当者より。次回訪問予定！"
-  },
-  {
-    name: "伝説の黄金カレー",
-    emoji: "🍛",
-    rarity: "rare",
-    message: "幻の逸品！食べると幸せになれるらしい。"
-  }
+  // 🟡 変わり商品
+  { name: "お釜 🍚", rarity: "unusual", message: "ご飯は炊けるが説明書がない。" },
+  { name: "謎のネジ 🔩", rarity: "unusual", message: "どこのネジかは誰も知らない。" },
+  { name: "空気の缶詰 💨", rarity: "unusual", message: "開けても何も見えない。" },
+  { name: "片方だけの靴下 🧦", rarity: "unusual", message: "相方は旅に出ました。" },
+  { name: "三角コーン 🚧", rarity: "unusual", message: "置くと誰かが避けて通る。" },
+  { name: "昭和の黒電話 ☎️", rarity: "unusual", message: "たまに知らない番号から鳴る。" },
+  { name: "恐竜の卵 🥚", rarity: "unusual", message: "温めても何も起きない。" },
+  { name: "時間を5分戻す時計 ⏰", rarity: "unusual", message: "ただし1日1回限定。" },
+  { name: "雲の缶詰 ☁️", rarity: "unusual", message: "開けると部屋が曇る。" },
+  { name: "空っぽの宝箱 📦", rarity: "unusual", message: "夢だけは詰まっている。" },
+  { name: "手のひらロボット 🤖", rarity: "unusual", message: "充電器が付属しない。" },
+  { name: "迷子専用コンパス 🧭", rarity: "unusual", message: "北ではなく帰宅方向を指す。" },
+  { name: "光るホタル瓶 🪲", rarity: "unusual", message: "夜だけ点灯。" },
+  { name: "王様の王冠 👑", rarity: "unusual", message: "かぶると気分だけ国王。" },
+
+  // 🔴 超レア商品
+  { name: "UFO 🛸", rarity: "rare", message: "操縦方法は宇宙人に聞いてください。" },
+  { name: "宇宙人の名刺 👽", rarity: "rare", message: "連絡先は銀河系のどこか。" },
+  { name: "伝説の黄金カレー 🍛", rarity: "rare", message: "一口食べると幸せになるらしい。" },
+  { name: "異世界への公衆電話 📞", rarity: "rare", message: "通話料は無料。" },
+  { name: "未来のテレビ 📺", rarity: "rare", message: "昨日のニュースしか映らない。" },
+  { name: "昭和の留守番電話 📼", rarity: "rare", message: "未来から伝言が届く。" },
+  { name: "未確認隕石 ☄️", rarity: "rare", message: "たまに震える。" },
+  { name: "UFOの操縦券 🎫", rarity: "rare", message: "有効期限は不明。" }
+
 
 ];
 

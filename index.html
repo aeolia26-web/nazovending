@@ -294,9 +294,10 @@ footer {
 // 商品リスト
 // rarity: normal / unusual / rare
 
-
+  const products = [
+    
   // 通常商品 70%
- const products = [
+ 
 
   // 🟢 通常商品
   { name: "招き猫 🐱", rarity: "normal", message: "福を呼ぶかもしれない。" },
@@ -341,6 +342,8 @@ footer {
   { name: "昭和の留守番電話 📼", rarity: "rare", message: "未来から伝言が届く。" },
   { name: "未確認隕石 ☄️", rarity: "rare", message: "たまに震える。" },
   { name: "UFOの操縦券 🎫", rarity: "rare", message: "有効期限は不明。" }
+    { name: "🍮 幻のプリン", rarity: "normal", message: "賞味期限は永遠。" },
+{ name: "🎈 空飛ぶ風船", rarity: "normal", message: "持っていると少し浮かれます。" },
 
 
 ];
@@ -520,13 +523,19 @@ function drawItem() {
       rarityColor = "#b9f5ce";
     }
 
+    const nameParts = item.name.split(" ");
+const itemEmoji = nameParts.pop();
+const itemName = nameParts.join(" ");
+
+    
     display.innerHTML = `
-      <div class="product">${item.emoji}</div>
-      <div class="product-name">${item.name}</div>
-      <div class="message">${item.message}</div>
-      <div class="rarity" style="color:${rarityColor}">
-        ${rarityText}
-      </div>
+  <div class="product">${itemEmoji}</div>
+  <div class="product-name">${itemName}</div>
+  <div class="message">${item.message}</div>
+  <div class="rarity" style="color:${rarityColor}">
+    ${rarityText}
+  </div>
+
     `;
 
     // 超レア商品には特別な背景
@@ -546,11 +555,11 @@ function drawItem() {
     const list = document.getElementById("collection");
 
     list.innerHTML = collection
-      .slice(-10)
-      .map(p =>
-        `<span class="collection-item">${p.emoji} ${p.name}</span>`
-      )
-      .join("");
+  .slice(-10)
+  .map(p =>
+    `<span class="collection-item">${p.name}</span>`
+  )
+  .join("");
 
     button.disabled = false;
     button.textContent = "🟡 もう一度まわす！";
